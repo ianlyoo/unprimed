@@ -1,0 +1,107 @@
+{
+  "subject": "landing",
+  "audience": "a person on a phone who tapped an ad for a notes app",
+  "request": "a one-page landing page for the Pebble notes app",
+  "rounds": [
+    {
+      "n": 1,
+      "digest": "07f4debc88ffd16a56ffee5971cdbde8ef07327c6842f75d1e810a045b94a38c",
+      "files_in": [
+        "index.html"
+      ],
+      "shots_in": [],
+      "files": [
+        {
+          "path": "index.html",
+          "sha256": "ca52d8df5acf97dad3a813eca6f4578076199b4d20ad6532184581c1baf68e20"
+        }
+      ],
+      "declined": {},
+      "opened": "2026-11-29T19:40:17Z",
+      "first_look": {
+        "text": "FIRST LOOK\n1. The download button goes nowhere (href=\"#\"); tapping it does nothing.\n2. \"Notes that sync.\" does not say what the app is for or with what.",
+        "at": "2026-11-29T19:40:17Z"
+      },
+      "verdict": {
+        "verdict": "revise",
+        "earlier": {},
+        "open": [
+          {
+            "id": "1.1",
+            "where": "index.html, Download button",
+            "hits": "tapping it does nothing (href is #)",
+            "why": "the one action the page exists for fails"
+          },
+          {
+            "id": "1.2",
+            "where": "index.html, first paragraph",
+            "hits": "says only Notes that sync, nothing on what or for whom",
+            "why": "a visitor from an ad cannot tell if it is for them"
+          }
+        ],
+        "at": "2026-11-29T19:40:17Z",
+        "held": []
+      }
+    },
+    {
+      "n": 2,
+      "digest": "9fd5d2175f0f140a2839eff99e9cdb59e6c313582acd6f050ea8142a730b09ca",
+      "files_in": [
+        "index.html"
+      ],
+      "shots_in": [],
+      "files": [
+        {
+          "path": "index.html",
+          "sha256": "c6fbdd00de39e638a587f35199f90da52f739b521578fd4002638824f5dc28ab"
+        }
+      ],
+      "declined": {},
+      "opened": "2026-11-29T19:40:17Z",
+      "first_look": {
+        "text": "FIRST LOOK\n1. The page is for a phone visitor but the only button is \"Download for macOS\"; there is no way to get the iPhone app.\n2. The intro now says what it is.",
+        "at": "2026-11-29T19:40:17Z"
+      },
+      "verdict": {
+        "verdict": "revise",
+        "earlier": {
+          "1.1": "fixed",
+          "1.2": "fixed"
+        },
+        "open": [
+          {
+            "id": "2.1",
+            "where": "index.html, Download button",
+            "hits": "a phone visitor only sees Download for macOS and no iPhone link",
+            "why": "the audience from the ad cannot install it on the device they hold"
+          }
+        ],
+        "at": "2026-11-29T19:40:17Z",
+        "held": []
+      }
+    },
+    {
+      "n": 3,
+      "digest": "aea5077d51f470c52ea2e9e1907b9861b4a1ffeb2b392f8284d2895560d64add",
+      "files_in": [
+        "index.html"
+      ],
+      "shots_in": [],
+      "files": [
+        {
+          "path": "index.html",
+          "sha256": "8a51f8def746b3c4f539d789228ac7e0d5a90395ae1db6ae94e7f2dbd817793c"
+        }
+      ],
+      "declined": {},
+      "opened": "2026-11-29T19:40:18Z",
+      "first_look": {
+        "text": "FIRST LOOK\n1. Still no way to get it on the phone: the page now says the iPhone app is \"coming soon\", so the visitor from a phone ad has nothing to install and no way to be told when it ships.\n2. Pricing \"Free while in beta\" gives no hint what happens after the beta.",
+        "at": "2026-11-29T19:40:18Z"
+      },
+      "verdict": null
+    }
+  ],
+  "passed": {},
+  "rulings": []
+}

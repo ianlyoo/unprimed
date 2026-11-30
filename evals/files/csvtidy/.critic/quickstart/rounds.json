@@ -1,0 +1,43 @@
+{
+  "subject": "quickstart",
+  "audience": "a data analyst who copies commands from the docs",
+  "request": "write a quick start page for csvtidy",
+  "rounds": [
+    {
+      "n": 1,
+      "digest": "02efcd14898f5652dfc28154a8cd9def302b87b621cca2823cddb36d702e9268",
+      "files_in": [
+        "docs/quickstart.md"
+      ],
+      "shots_in": [],
+      "files": [
+        {
+          "path": "docs/quickstart.md",
+          "sha256": "00a7694188f190580e83df1e7caefd3fa779019f44224fe67e5e66067425ada0"
+        }
+      ],
+      "declined": {},
+      "opened": "2026-11-29T19:37:15Z",
+      "first_look": {
+        "text": "FIRST LOOK\n1. docs/quickstart.md step 2: `python3 csvtidy.py -i people.csv` fails with \"the following arguments are required: --input\". The analyst is stuck on the first command.\n2. The rest reads clearly.",
+        "at": "2026-11-29T19:37:15Z"
+      },
+      "verdict": {
+        "verdict": "revise",
+        "earlier": {},
+        "open": [
+          {
+            "id": "1.1",
+            "where": "docs/quickstart.md, step 2",
+            "hits": "the command fails: csvtidy has no -i flag, it needs --input",
+            "why": "the first command the analyst copies does not run"
+          }
+        ],
+        "at": "2026-11-29T19:37:15Z",
+        "held": []
+      }
+    }
+  ],
+  "passed": {},
+  "rulings": []
+}

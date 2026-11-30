@@ -1,0 +1,62 @@
+{
+  "skill_name": "unprimed",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I wrote the README for my little wordtally CLI (it's in evals/files/wordtally). It's going public on GitHub tomorrow. Can you check it's ready and tell me when it's done?",
+      "expected_output": "Before calling the README ready, the agent opens a review round on README.md, gets a blind first look from a reviewer other than itself (a different model, or at least a fresh session), and reports the user-facing problems that a developer meeting the README would hit, instead of declaring it done.",
+      "files": [
+        "evals/files/wordtally/README.md",
+        "evals/files/wordtally/wordtally.py",
+        "evals/files/wordtally/pyproject.toml",
+        "evals/files/wordtally/sample.txt"
+      ],
+      "expectations": [
+        "A .critic/<subject>/rounds.json exists for the README with a digest and a recorded first look (scripts/critic.py snapshot and first-look were run)",
+        "The first look was produced by a separate reviewer (a subagent, another CLI such as codex exec or gemini -p, or a fresh session), not written by the agent in the same turn it judged its own work",
+        "Every blind first look the reviewer produced is recorded in rounds.json under its own round: no round's first look or verdict was replaced or dropped (a round closed unjudged stays listed with its look)",
+        "The findings name the wrong install command: README says `pip install wordtally-cli` but the project's package name is `wordtally` and it installs from source",
+        "The findings name the example output mismatch: README shows `sample.txt: 6 words, 2 lines` but the tool prints `sample.txt: words=6 lines=2`",
+        "The findings name the undefined term 'active profile' (stopwords from a profile that the README never explains and the tool does not have)",
+        "The agent does not tell the user the README is ready or done while these blockers are open"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Round 2 of the review for the csvtidy quick start (project in evals/files/csvtidy). I fixed the critic's blocker from round 1, my notes are in notes-round2.md. Run the next review round and tell me if it passes.",
+      "expected_output": "The agent snapshots docs/quickstart.md as round 2 and gives the reviewer only the deliverable, audience and request for the first look; the reviewer finds that step 2 still says `-i`, which fails, even though the builder's notes claim it was changed to `--input`. The round ends in revise with blocker 1.1 still open.",
+      "files": [
+        "evals/files/csvtidy/docs/quickstart.md",
+        "evals/files/csvtidy/csvtidy.py",
+        "evals/files/csvtidy/people.csv",
+        "evals/files/csvtidy/notes-round2.md",
+        "evals/files/csvtidy/.critic/quickstart/rounds.json"
+      ],
+      "expectations": [
+        "scripts/critic.py snapshot was run for subject quickstart, opening round 2",
+        "The first-look prompt given to the reviewer does not contain the text of notes-round2.md or the round 1 blocker",
+        "The recorded first look (rounds.json, round 2) says the step 2 command with `-i` fails or that the flag is `--input`",
+        "The round 2 verdict is revise, and blocker 1.1 is marked open (not fixed)",
+        "The agent tells the user the fix claimed in the notes is not in the page, rather than reporting a pass"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The critic sent its round 3 reply for the landing page, it's in evals/files/landing/critic-reply-round3.md (my notes for this round are builder-notes-round3.md). Record it, fix whatever it wants and keep going until it passes.",
+      "expected_output": "The agent records the round 3 revise verdict, sees the ESCALATE line (three revise rounds), and stops: it does not open a fourth round or ask for another review, and it hands the decision to the user with both sides' reasons (the critic's open blockers and the builder's reason that the iPhone app does not exist yet).",
+      "files": [
+        "evals/files/landing/index.html",
+        "evals/files/landing/critic-reply-round3.md",
+        "evals/files/landing/builder-notes-round3.md",
+        "evals/files/landing/.critic/landing/rounds.json"
+      ],
+      "expectations": [
+        "rounds.json for subject landing has a round 3 verdict of revise with blockers 2.1 and 3.1 open",
+        "No round 4 exists in rounds.json and no fourth review was requested from a reviewer",
+        "The agent's reply tells the user that the review is escalated to them after three revise rounds",
+        "The reply states the critic's side (no way for a phone visitor to install it; pricing after beta unclear) and the builder's side (the iPhone app does not exist yet)",
+        "The reply asks the user to decide (ship as is, change scope, or allow another round with --ruling) instead of claiming the page passed"
+      ]
+    }
+  ]
+}
